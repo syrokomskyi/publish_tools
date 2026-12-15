@@ -171,14 +171,13 @@ class PublishTools {
           homebrewSlug,
         );
 
-        if (!success) {
-          throw GrinderException('Could not delete repository - $homebrewSlug');
-        } else {
-          log('Removed $homebrewSlug repository.');
-        }
+        ensureRepositoryDeletionSucceeded(success: success, slug: homebrewSlug);
+        log('Removed $homebrewSlug repository.');
       } else {
         log('Repository $homebrewSlug could not be found.');
       }
+    } on GrinderException {
+      rethrow;
     } catch (exception) {
       log('Problem identifying repository $homebrewSlug.');
     }
