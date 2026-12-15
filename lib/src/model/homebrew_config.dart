@@ -47,8 +47,10 @@ class HomebrewConfig {
       return optionalBinSrc!;
     }
 
-    final fileSet =
-        FileSet.fromDir(joinDir(projectDir, [binFolder]), pattern: '*.dart');
+    final fileSet = FileSet.fromDir(
+      joinDir(projectDir, [binFolder]),
+      pattern: '*.dart',
+    );
 
     if (fileSet.files.length != 1) {
       throw Exception('Could not determine executable file name.');
@@ -68,12 +70,13 @@ class HomebrewConfig {
   String get binFolder => 'bin';
 
   factory HomebrewConfig.fromYamlMap(YamlMap config) => HomebrewConfig(
-        optionalClassName: config['optionalClassName'],
-        optionalDescription: config['optionalDescription'],
-        optionalHomePage: config['optionalHomePage'],
-        optionalBinSrc: config['optionalBinSrc'],
-        optionalExecutableName: config['optionalExecutableName'],
-      );
+    optionalClassName: config['class_name'] ?? config['optionalClassName'],
+    optionalDescription: config['description'] ?? config['optionalDescription'],
+    optionalHomePage: config['home_page'] ?? config['optionalHomePage'],
+    optionalBinSrc: config['bin_src_file'] ?? config['optionalBinSrc'],
+    optionalExecutableName:
+        config['executable_name'] ?? config['optionalExecutableName'],
+  );
 
   factory HomebrewConfig.fromJson(Map<String, dynamic> json) =>
       _$HomebrewConfigFromJson(json);

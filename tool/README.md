@@ -28,7 +28,7 @@ In able to use the `GitHub` publishing features of this package your development
 - you have a `GitHub` account and have setup a personal access token (see the documentation - [Creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
 - A fine grain token requires the following permissions:
   - `Read and write` - Administration - for the Homebrew `tap` repository creation
-  - `Read and write` - Contents - to update repository content and crete the `release` for the `tap`
+  - `Read and write` - Contents - to update repository content and create the `release` for the `tap`
   - `Read-only` - Metadata - mandatory for all fine-grained personal access tokens
 
 **Make sure that you `.gitignore` your `publish_tools.yaml` file to prevent publishing your token to GitHub**
@@ -40,7 +40,7 @@ In your `pubspec.yaml` the following to the `dev_dependencies` section:
 ```yml
 dev_dependencies:
   ...
-  grinder: ^0.9.2
+  grinder: ^0.10.2
   publish_tools: ^{{ pubspec.version }}
 ```
 
@@ -52,7 +52,7 @@ publish_tools: tool/config.yaml
 
 ### publish_tools.yaml setup
 
-Create a folder named `tool` (which will already exist if you use the `grinder` package). In this folder create you `publish_tools` configuration file.
+Create a folder named `tool` (which will already exist if you use the `grinder` package). In this folder create your `publish_tools` configuration file.
 
 ```yml
 ## this is a minimal config, several fields will be assigned default values
@@ -68,6 +68,13 @@ Create a folder named `tool` (which will already exist if you use the `grinder` 
 #     type: overwrite
 #   - name: CHANGELOG.md
 #     type: prepend
+
+## Optional Homebrew configuration uses snake_case keys:
+# homebrew:
+#   class_name: MyTool
+#   home_page: https://example.com
+#   bin_src_file: my_tool.dart
+#   executable_name: my-tool
 
 commit: "sample commit message"
 ```
@@ -103,7 +110,7 @@ For instance, in this README file in the `pubspec.yaml setup` section above, the
 ```yml
 dev_dependencies:
   ...
-  grinder: ^0.9.2
+  grinder: ^0.10.2
   publish_tools: ^{{ o- }} pubspec.version {{ -o }}
 ```
 ````
@@ -156,10 +163,10 @@ Here is the list of [grinder](https://pub.dev/packages/grinder) tasks available 
 | pt-analyze  | Analyze Dart code in a directory - `dart analyze .`                                                                                                                                                                                                            |
 | pt-format   | Idiomatically format Dart source code - `dart format .`                                                                                                                                                                                                        |
 | pt-doc      | Generate API documentation for Dart projects - `dart doc .`                                                                                                                                                                                                    |
-| pt-test     | Generate API documentation for Dart projects - `dart test .`                                                                                                                                                                                                   |
-| pt-meta     | Creates a file `meta.dart` in the folder specified by the config (defaults to src/util/), this file contains a JSON representation of the pubspec.yaml file, giving access to that information to `cli` programs.                                              |
+| pt-test     | Run Dart tests - `dart test .`                                                                                                                                                                                                                         |
+| pt-meta     | Creates a file `meta.dart` in the folder specified by the config (defaults to lib/), this file contains a JSON representation of the pubspec.yaml file, giving access to that information to `cli` programs.                                              |
 | pt-markdown | Processes any `markdown` templates references in the config. Usually the README.md and the CHANGELOG.md, the templates can use `mustache` syntax to access data from the `ptConfig` object.                                                                    |
-| pt-commit   | Commit the project to github [`git add .`, `git commit {{ o- }} ptConfig.commit {{ -o }}`, `git pull --tags`, `git tag v${pubSpec.version}`, `git push --tags`, `git push`]. Only if {{ o- }} pubSpec.version {{ -o }} has changed, will a new tag be created. |
+| pt-commit   | Commit the project to github `git add .`, `git commit {{ o- }} ptConfig.commit {{ -o }}`, `git pull --tags`, `git tag v${pubSpec.version}`, `git push --tags`, `git push`. Only if {{ o- }} pubSpec.version {{ -o }} has changed, will a new tag be created. |
 | pt-release  | Create a `Release` for the current project in `GitHub`                                                                                                                                                                                                         |
 | pt-homebrew | Create a HomeBrew `tap` for the command line executable for this project                                                                                                                                                                                       |
 | pt-clean    | Remove build and homebrew repository folders created by this tool.                                                                                                                                                                                             |

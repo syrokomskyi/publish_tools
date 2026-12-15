@@ -14,8 +14,9 @@ class RepositoryService {
   Future<void> update() async {
     final repositoryStream = github.repositories.listRepositories();
 
-    await repositoryStream
-        .forEach((repository) => _repoMap[repository.name] = repository);
+    await repositoryStream.forEach(
+      (repository) => _repoMap[repository.name] = repository,
+    );
   }
 
   bool exists(String repoName) => repoList.contains(repoName);

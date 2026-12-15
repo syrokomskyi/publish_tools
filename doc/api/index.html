@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
-  <meta name="generator" content="made with love by dartdoc 7.0.1-wip">
   <meta name="description" content="publish_tools API docs, for the Dart programming language.">
   <title>publish_tools - Dart API docs</title>
 
@@ -12,20 +11,16 @@
   
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
   
   <link rel="stylesheet" href="static-assets/github.css?v1">
   <link rel="stylesheet" href="static-assets/styles.css?v1">
   <link rel="icon" href="static-assets/favicon.png?v1">
-
   
 </head>
 
-
 <body data-base-href="" data-using-base-href="false" class="light-theme">
-
 <div id="overlay-under-drawer"></div>
-
 <header id="title">
   <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
   <ol class="breadcrumbs gt-separated dark hidden-xs">
@@ -35,20 +30,16 @@
   <form class="search navbar-right" role="search">
     <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
   </form>
-  <div class="toggle" id="theme-button">
-    <label for="theme">
-      <input type="checkbox" id="theme" value="light-theme">
-      <span id="dark-theme-button" class="material-symbols-outlined">
-        brightness_4
-      </span>
-      <span id="light-theme-button" class="material-symbols-outlined">
-        brightness_5
-      </span>
-    </label>
-  </div>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
 </header>
 <main>
-
   <div id="dartdoc-main-content" class="main-content">
       
 <section class="desc markdown">
@@ -78,7 +69,7 @@
 <li>A fine grain token requires the following permissions:
 <ul>
 <li><code>Read and write</code> - Administration - for the Homebrew <code>tap</code> repository creation</li>
-<li><code>Read and write</code> - Contents - to update repository content and crete the <code>release</code> for the <code>tap</code></li>
+<li><code>Read and write</code> - Contents - to update repository content and create the <code>release</code> for the <code>tap</code></li>
 <li><code>Read-only</code> - Metadata - mandatory for all fine-grained personal access tokens</li>
 </ul>
 </li>
@@ -88,14 +79,14 @@
 <p>In your <code>pubspec.yaml</code> the following to the <code>dev_dependencies</code> section:</p>
 <pre class="language-yml"><code class="language-yml">dev_dependencies:
   ...
-  grinder: ^0.9.2
-  publish_tools: ^0.1.0+14
+  grinder: ^0.10.2
+  publish_tools: ^0.1.0+15
 </code></pre>
 <p>Optionally, provide a non-default path for your configuration .yaml file: (remember to <code>.gitignore</code> it)</p>
 <pre class="language-yml"><code class="language-yml">publish_tools: tool/config.yaml
 </code></pre>
 <h3 id="publish_toolsyaml-setup">publish_tools.yaml setup</h3>
-<p>Create a folder named <code>tool</code> (which will already exist if you use the <code>grinder</code> package).  In this folder create you <code>publish_tools</code> configuration file.</p>
+<p>Create a folder named <code>tool</code> (which will already exist if you use the <code>grinder</code> package).  In this folder create your <code>publish_tools</code> configuration file.</p>
 <pre class="language-yml"><code class="language-yml">## this is a minimal config, several fields will be assigned default values
 
 ## If the github key is present, it will override the default (grab values from .git folder)
@@ -109,6 +100,13 @@
 #     type: overwrite
 #   - name: CHANGELOG.md
 #     type: prepend
+
+## Optional Homebrew configuration uses snake_case keys:
+# homebrew:
+#   class_name: MyTool
+#   home_page: https://example.com
+#   bin_src_file: my_tool.dart
+#   executable_name: my-tool
 
 commit: 'sample commit message'
 </code></pre>
@@ -135,7 +133,7 @@ build() {
 <pre class="language-text"><code class="language-text">```yml
 dev_dependencies:
   ...
-  grinder: ^0.9.2
+  grinder: ^0.10.2
   publish_tools: ^{{ pubspec.version }}
 ```
 </code></pre>
@@ -284,11 +282,11 @@ dev_dependencies:
 </tr>
 <tr>
 <td>pt-test</td>
-<td>Generate API documentation for Dart projects - <code>dart test .</code></td>
+<td>Run Dart tests - <code>dart test .</code></td>
 </tr>
 <tr>
 <td>pt-meta</td>
-<td>Creates a file <code>meta.dart</code> in the folder specified by the config (defaults to src/util/), this file contains a JSON representation of the pubspec.yaml file, giving access to that information to <code>cli</code> programs.</td>
+<td>Creates a file <code>meta.dart</code> in the folder specified by the config (defaults to lib/), this file contains a JSON representation of the pubspec.yaml file, giving access to that information to <code>cli</code> programs.</td>
 </tr>
 <tr>
 <td>pt-markdown</td>
@@ -296,7 +294,7 @@ dev_dependencies:
 </tr>
 <tr>
 <td>pt-commit</td>
-<td>Commit the project to github <code>`git add .`, `git commit {{ ptConfig.commit }}`, `git pull --tags`, `git tag v${pubSpec.version}`, `git push --tags`, `git push`</code>.  Only if {{ pubSpec.version }} has changed, will a new tag be created.</td>
+<td>Commit the project to github <code>git add .</code>, <code>git commit {{ ptConfig.commit }}</code>, <code>git pull --tags</code>, <code>git tag v${pubSpec.version}</code>, <code>git push --tags</code>, <code>git push</code>.  Only if {{ pubSpec.version }} has changed, will a new tag be created.</td>
 </tr>
 <tr>
 <td>pt-release</td>
@@ -328,14 +326,14 @@ dev_dependencies:
           <h2>Libraries</h2>
         <dl>
           <dt id="meta">
-  <span class="name"><a href="meta/meta-library.html">meta</a></span> 
+  <span class="name"><a href="meta/">meta</a></span> 
 
 </dt>
 <dd>app metadata
 </dd>
 
           <dt id="publish_tools">
-  <span class="name"><a href="publish_tools/publish_tools-library.html">publish_tools</a></span> 
+  <span class="name"><a href="publish_tools/">publish_tools</a></span> 
 
 </dt>
 <dd><code>publish_tools</code> is a library of additional <code>grinder</code> tasks that ease publishing a Dart or Flutter package to pub.dev/packages
@@ -343,9 +341,7 @@ dev_dependencies:
 
         </dl>
       </section>
-
   </div> <!-- /.main-content -->
-
   <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
     <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
 <header id="header-search-sidebar" class="hidden-l">
@@ -353,43 +349,33 @@ dev_dependencies:
     <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
   </form>
 </header>
-
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
     <li><a href="https://github.com/faithoflifedev/publish_tools">publish_tools package</a></li>
 </ol>
 
-
     <h5 class="hidden-xs"><span class="package-name">publish_tools</span> <span class="package-kind">package</span></h5>
     <ol>
       <li class="section-title">Libraries</li>
-      <li><a href="meta/meta-library.html">meta</a></li>
-      <li><a href="publish_tools/publish_tools-library.html">publish_tools</a></li>
+      <li><a href="meta/">meta</a></li>
+      <li><a href="publish_tools/">publish_tools</a></li>
 </ol>
 
   </div>
-
   <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
   </div>
-
 </main>
-
 <footer>
   <span class="no-break">
     publish_tools
       0.1.0+15
   </span>
-
   
 </footer>
-
 
 
 <script src="static-assets/highlight.pack.js?v1"></script>
 <script src="static-assets/docs.dart.js"></script>
 
-
-
 </body>
-
 </html>
 

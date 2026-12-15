@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+* do not serialize GitHub bearer tokens in configuration output
+* parse GitHub HTTPS, SSH, and SCP-style remotes without Unix-only tools
+* honor documented snake_case Homebrew configuration keys
+* correct generated metadata synchronization and release automation defects
+* migrate pubspec parsing from discontinued `pubspec` to maintained `pubspec_parse`
+* raise the SDK and generator dependency floors to the maintained toolchain
+* add deterministic unit tests and restore format/test CI gates
+* implement the `grinder_plus` executable entrypoint
+
 ## 0.1.0+15
 
 * dependency bump
