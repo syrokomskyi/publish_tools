@@ -46,7 +46,9 @@
   <h1 id="publish_tools">publish_tools</h1>
 <p><a href="https://pub.dartlang.org/packages/publish_tools"><img src="https://img.shields.io/pub/v/publish_tools.svg" alt="pub package"></a></p>
 <p>This package provides a set of <a href="https://pub.dev/packages/grinder">Grinder</a> tasks that make it easy to release a Dart and Flutter packages.</p>
-<p><a href="https://github.com/faithoflifedev/publish_tools/actions"><img src="https://github.com/faithoflifedev/publish_tools/workflows/Dart/badge.svg" alt="Build Status"></a> <a href="https://shields.io/github/last-commit/faithoflifedev/publish_tools"><img src="https://shields.io/github/last-commit/faithoflifedev/publish_tools" alt="github last commit"></a> <a href="https://shields.io/github/workflow/status/faithoflifedev/publish_tools/Dart"><img src="https://shields.io/github/workflow/status/faithoflifedev/publish_tools/Dart" alt="github build"></a> <a href="https://shields.io/github/issues/faithoflifedev/publish_tools"><img src="https://shields.io/github/issues/faithoflifedev/publish_tools" alt="github issues"></a></p>
+<p><a href="https://github.com/faithoflifedev/publish_tools/actions"><img src="https://github.com/faithoflifedev/publish_tools/workflows/Dart/badge.svg" alt="Build Status"></a>
+<a href="https://github.com/faithoflifedev/publish_tools/graphs/commit-activity"><img src="https://shields.io/github/last-commit/faithoflifedev/publish_tools" alt="github last commit"></a>
+<a href="https://github.com/faithoflifedev/publish_tools/issues"><img src="https://shields.io/github/issues/faithoflifedev/publish_tools" alt="github issues"></a></p>
 <h2 id="table-of-contents">Table of contents</h2>
 <ul>
 <li><a href="#getting-started">Getting started</a>
@@ -80,13 +82,13 @@
 <pre class="language-yml"><code class="language-yml">dev_dependencies:
   ...
   grinder: ^0.10.2
-  publish_tools: ^0.1.0+15
+  publish_tools: ^1.0.0
 </code></pre>
 <p>Optionally, provide a non-default path for your configuration .yaml file: (remember to <code>.gitignore</code> it)</p>
 <pre class="language-yml"><code class="language-yml">publish_tools: tool/config.yaml
 </code></pre>
 <h3 id="publish_toolsyaml-setup">publish_tools.yaml setup</h3>
-<p>Create a folder named <code>tool</code> (which will already exist if you use the <code>grinder</code> package).  In this folder create your <code>publish_tools</code> configuration file.</p>
+<p>Create a folder named <code>tool</code> (which will already exist if you use the <code>grinder</code> package). In this folder create your <code>publish_tools</code> configuration file.</p>
 <pre class="language-yml"><code class="language-yml">## this is a minimal config, several fields will be assigned default values
 
 ## If the github key is present, it will override the default (grab values from .git folder)
@@ -108,7 +110,7 @@
 #   bin_src_file: my_tool.dart
 #   executable_name: my-tool
 
-commit: 'sample commit message'
+commit: "sample commit message"
 </code></pre>
 <p>Create</p>
 <pre class="language-dart"><code class="language-dart">import 'package:grinder/grinder.dart';
@@ -127,9 +129,9 @@ build() {
 }
 </code></pre>
 <h3 id="readmemdchangelogmd-templates">README.md/CHANGELOG.md templates</h3>
-<p><code>publish_tools</code> can make it easier for you to keep your README.md and CHANGELOG.md file up to date.  To do this it uses <a href="https://mustache.github.io/"><code>mustache</code> templates</a> to dynamically re-create your README and CHANGELOG when you run the appropriate <code>grinder</code> task.  To configure your project to make use of this functionality, you need to have a <code>README.md</code> and <code>CHANGELOG.md</code> mustache template available to the build tool.</p>
-<p>The quickest and simplest way to get your templates in place is to copy your existing <code>README.md</code> and <code>CHANGELOG.md</code> into the tool folder.  Now you can update these files with dynamic fields that will be replaced when the <code>pt-markdown</code> grinder task is run.</p>
-<p>For instance, in this README file in the <code>pubspec.yaml setup</code> section above, there are instructions and an example of how to update your pubspec.yaml to use this tool.  The <code>publish_tools</code> version in the README is set dynamically with a variable.  Here is the section of markup for the same section in the <code>tool/README.md</code> mustache template:</p>
+<p><code>publish_tools</code> can make it easier for you to keep your README.md and CHANGELOG.md file up to date. To do this it uses <a href="https://mustache.github.io/"><code>mustache</code> templates</a> to dynamically re-create your README and CHANGELOG when you run the appropriate <code>grinder</code> task. To configure your project to make use of this functionality, you need to have a <code>README.md</code> and <code>CHANGELOG.md</code> mustache template available to the build tool.</p>
+<p>The quickest and simplest way to get your templates in place is to copy your existing <code>README.md</code> and <code>CHANGELOG.md</code> into the tool folder. Now you can update these files with dynamic fields that will be replaced when the <code>pt-markdown</code> grinder task is run.</p>
+<p>For instance, in this README file in the <code>pubspec.yaml setup</code> section above, there are instructions and an example of how to update your pubspec.yaml to use this tool. The <code>publish_tools</code> version in the README is set dynamically with a variable. Here is the section of markup for the same section in the <code>tool/README.md</code> mustache template:</p>
 <pre class="language-text"><code class="language-text">```yml
 dev_dependencies:
   ...
@@ -145,7 +147,7 @@ dev_dependencies:
 
 {{ changes }}
 </code></pre>
-<p>By default the <code>README.md</code> file is overwritten each time the <code>pt-markdown</code> task runs.  However thee <code>CHANGELOG.md</code> file is <strong>prepended</strong> by default.  This means that the supplied template will be added to the start of the existing CHANGELOG.md file.</p>
+<p>By default the <code>README.md</code> file is overwritten each time the <code>pt-markdown</code> task runs. However thee <code>CHANGELOG.md</code> file is <strong>prepended</strong> by default. This means that the supplied template will be added to the start of the existing CHANGELOG.md file.</p>
 <p>Other available values that can be used dynamically are:</p>
 <table>
 <thead>
@@ -224,12 +226,12 @@ dev_dependencies:
 <tr>
 <td></td>
 <td>homePage</td>
-<td>The description given in the <code>ruby</code> tap repository.  By default this is the same as <strong>pubspec.homepage</strong>.</td>
+<td>The description given in the <code>ruby</code> tap repository. By default this is the same as <strong>pubspec.homepage</strong>.</td>
 </tr>
 <tr>
 <td></td>
 <td>binSrc</td>
-<td>The file name of the source code for the command line binary of the project.  The file is expected to be found in the <strong>homebrew.binFolder</strong> and by default the expected file name is <strong>[pubspec.name].dart</strong>.</td>
+<td>The file name of the source code for the command line binary of the project. The file is expected to be found in the <strong>homebrew.binFolder</strong> and by default the expected file name is <strong>[pubspec.name].dart</strong>.</td>
 </tr>
 <tr>
 <td></td>
@@ -290,11 +292,11 @@ dev_dependencies:
 </tr>
 <tr>
 <td>pt-markdown</td>
-<td>Processes any <code>markdown</code> templates references in the config.  Usually the README.md and the CHANGELOG.md, the templates can use <code>mustache</code> syntax to access data from the <code>ptConfig</code> object.</td>
+<td>Processes any <code>markdown</code> templates references in the config. Usually the README.md and the CHANGELOG.md, the templates can use <code>mustache</code> syntax to access data from the <code>ptConfig</code> object.</td>
 </tr>
 <tr>
 <td>pt-commit</td>
-<td>Commit the project to github <code>git add .</code>, <code>git commit {{ ptConfig.commit }}</code>, <code>git pull --tags</code>, <code>git tag v${pubSpec.version}</code>, <code>git push --tags</code>, <code>git push</code>.  Only if {{ pubSpec.version }} has changed, will a new tag be created.</td>
+<td>Commit the project to github <code>git add .</code>, <code>git commit {{ ptConfig.commit }}</code>, <code>git pull --tags</code>, <code>git tag v${pubSpec.version}</code>, <code>git push --tags</code>, <code>git push</code>. Only if {{ pubSpec.version }} has changed, will a new tag be created.</td>
 </tr>
 <tr>
 <td>pt-release</td>
@@ -367,7 +369,7 @@ dev_dependencies:
 <footer>
   <span class="no-break">
     publish_tools
-      0.1.0+15
+      1.0.0
   </span>
   
 </footer>

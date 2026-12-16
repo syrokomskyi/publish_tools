@@ -1,106 +1,148 @@
 # Changelog
 
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
+
 ## Unreleased
 
-* do not serialize GitHub bearer tokens in configuration output
-* parse GitHub HTTPS, SSH, and SCP-style remotes without Unix-only tools
-* honor documented snake_case Homebrew configuration keys
-* correct generated metadata synchronization and release automation defects
-* migrate pubspec parsing from discontinued `pubspec` to maintained `pubspec_parse`
-* raise the SDK and generator dependency floors to the maintained toolchain
-* add deterministic unit tests and restore format/test CI gates
-* implement the `grinder_plus` executable entrypoint
+## 1.0.0
+
+### Breaking
+
+- Raised the SDK and generator dependency floors to the maintained toolchain line.
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Migrated pubspec parsing from the discontinued `pubspec` package to maintained `pubspec_parse`.
+- Corrected generated metadata synchronization and release automation defects.
+- Implemented the `grinder_plus` executable entrypoint.
+
+### Security
+
+- GitHub bearer tokens are no longer serialized in configuration output.
+
+### Fixed
+
+- GitHub HTTPS, SSH, and SCP-style remotes now parse without Unix-only tools.
+- Documented snake_case Homebrew configuration keys are honored.
+- Added deterministic unit tests and restored format/test CI gates.
 
 ## 0.1.0+15
 
-* dependency bump
-* remove single quote from commit message
+### Fixed
+
+- Removed a single quote from the generated commit message.
+
+### CI/Infra
+
+- Dependency bump.
 
 ## 0.1.0+14
 
-* dependency bump
-* correct meta.dart file comment lint warning
-* better remote url parsing
+### Fixed
+
+- Improved remote URL parsing and corrected the generated `meta.dart` comment lint warning.
+
+### CI/Infra
+
+- Dependency bump.
 
 ## 0.1.0+13
 
-* dependency bump
-* correct meta.dart file comment lint warning
+### Fixed
+
+- Corrected the generated `meta.dart` comment lint warning.
+
+### CI/Infra
+
+- Dependency bump.
 
 ## 0.1.0+12
 
-* dependency bump
-* correct meta.dart file comment lint warning
+### Fixed
+
+- Corrected the generated `meta.dart` comment lint warning.
+
+### CI/Infra
+
+- Dependency bump.
 
 ## 0.1.0+11
 
-* dependency bump
+### CI/Infra
+
+- Dependency bump.
 
 ## 0.1.0+10
 
-* improved README
-* recursive meta.dart folder
-* fixed the lame package description
+### Fixed
 
-## 0.1.0+10
+- Made `meta.dart` generation recursive and corrected the package description.
 
-* improved README
-* recursive meta.dart folder
-* fixed the lame package description
+### Docs
+
+- Improved README.
 
 ## 0.1.0+9
 
-* fix mustache escaping variables in README
+### Fixed
+
+- Fixed mustache escaping of variables in README.
 
 ## 0.1.0+8
 
-* readme improvement
-* repository info from git
+### Added
 
-## 0.1.0+8
+- Repository information can be read from git.
 
-* readme improvement
-* repository info from git
+### Docs
 
-## 0.1.0+8
-
-* readme improvement
-* repository info from git
+- Improved README.
 
 ## 0.1.0+7
 
-* readme improvement
+### Docs
+
+- Improved README.
 
 ## 0.1.0+6
 
-* additional documentation
-* add the build folder that this package creates to the gitignore
+### Docs
+
+- Added documentation and ignored the generated build folder.
 
 ## 0.1.0+5
 
-* additional documentation
-* add the build folder that this package creates to the gitignore
+### Docs
+
+- Added documentation and ignored the generated build folder.
 
 ## 0.1.0+4
 
-* additional documentation
-* add the build folder that this package creates to the gitignore
+### Docs
+
+- Added documentation and ignored the generated build folder.
 
 ## 0.1.0+3
 
-* fix meta.dart path
+### Fixed
+
+- Fixed the `meta.dart` path.
 
 ## 0.1.0+2
 
-* pt-release as dependency of pt-homebrew
+### Fixed
+
+- Made `pt-release` a dependency of `pt-homebrew`.
 
 ## 0.1.0+1
 
-* added publish task
+### Added
 
-## 0.1.0+1
+- Added the publish task.
 
-* added publish task
 ## 0.1.0
+
+### Added
 
 - Initial version.
