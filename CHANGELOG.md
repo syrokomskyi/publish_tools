@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.12.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `crypto` `^3.0.8`, `git` `^2.5.0`, `github` `^9.26.0`, `http` `^1.7.0`, `mustache_template` `^2.0.6`, `path` `^1.9.1`, `universal_io` `^2.3.1`, `yaml` `^3.1.4`.
+- Updated development dependency constraints: `test` `^1.34.0`.
+- Regenerated the embedded pubspec metadata used by the command-line tooling.
+
 ## 1.0.0
 
 ### Breaking
