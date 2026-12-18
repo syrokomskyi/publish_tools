@@ -1,5 +1,7 @@
 # publish_tools
 
+> **Portfolio status:** this checkout is the `syrokomskyi` fork of upstream [`faithoflifedev/publish_tools`](https://github.com/faithoflifedev/publish_tools). It is an upstream-contribution workspace, not a controlled Warpgogol publication. Fleet-specific modernization is intentionally not upstreamed wholesale; only narrow behavioral fixes with clear upstream value are extraction candidates.
+
 [![pub package](https://img.shields.io/pub/v/publish_tools.svg)](https://pub.dartlang.org/packages/publish_tools)
 
 This package provides a set of [Grinder](https://pub.dev/packages/grinder) tasks that make it easy to release a Dart and Flutter packages.
